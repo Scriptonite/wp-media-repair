@@ -114,24 +114,24 @@ class AdminPage {
 		$status = Util::status();
 
 		if ( isset( $_REQUEST['wmlf_action'] ) ) {
-			$action = $_REQUEST['wmlf_action'];
+			$action = sanitize_text_field( $_REQUEST['wmlf_action'] );
 			if ( $action == 'start' ) {
 				$status = array(
 					'version' => '1.0',
 
 					// config
-					'guid' => $_REQUEST['guid'],
+					'guid' => sanitize_text_field( $_REQUEST['guid'] ),
 					'posts_delete_with_missing_images' =>
 						( $_REQUEST['posts_delete_with_missing_images'] == 'true' ),
 					'posts_delete_duplicate_url' =>
-						$_REQUEST['posts_delete_duplicate_url'],
-					'files_thumbnails' => $_REQUEST['files_thumbnails'],
-					'files_unreferenced' => $_REQUEST['files_unreferenced'],
+						sanitize_text_field( $_REQUEST['posts_delete_duplicate_url'] ),
+					'files_thumbnails' => sanitize_text_field( $_REQUEST['files_thumbnails'] ),
+					'files_unreferenced' => sanitize_text_field( $_REQUEST['files_unreferenced'] ),
 					'files_weak_references' =>
-						$_REQUEST['files_weak_references'],
+						sanitize_text_field( $_REQUEST['files_weak_references'] ),
 					'regenerate_metadata' =>
 						( $_REQUEST['regenerate_metadata'] == 'true' ),
-					'log_to' => $_REQUEST['log_to'],
+					'log_to' => sanitize_text_field( $_REQUEST['log_to'] ),
 					'log_verbose' =>
 						( $_REQUEST['log_verbose'] == 'true' ),
 
